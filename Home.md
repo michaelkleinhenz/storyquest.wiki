@@ -1,3 +1,3 @@
 Welcome to the storyquest wiki!
 
-[[QuestML]]
+[[QuestML Language Reference]]
