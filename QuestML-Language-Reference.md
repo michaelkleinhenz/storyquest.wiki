@@ -44,33 +44,45 @@ with the following parameters:
 
 ### Examples
 
-`{link(002, someKey, <sichtbar>, <enabled>):Go to 002}
-{link(003):Go to 003}
-{ilink(002, someKey, true, true):consectetuer}
-`
+`{link(002, someKey, <sichtbar>, <enabled>):Go to 002}`
+`{link(003):Go to 003}`
+`{ilink(002, someKey, true, true):consectetuer}`
 
 ## Images
-{image(center):image-square.jpg}
+
+## Examples
+
+`{image(center):image-square.jpg}`
 
 ## Boxes
+
+### Examples
+`
 {box(left):
 ### Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.
 In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.
 }
+`
 
 ## Flags, Variables and Scripting
-{set(42):someKey} {set:someOtherKey}
-{someKey}
+
+### Examples
+
+`{set(42):someKey} {set:someOtherKey}`
+`{someKey}`
+
+## Lists
+
+### Examples
 
 ## Conditions
-{when(<"true" or flag>):someKey ist true}
 
+### Examples
 
-
-
+`{when(<"true" or flag>):someKey ist true}`
 
 # Whishlist
-Choices optional nur einmal benutzbar.
-"Stille" choices, Content wird einfach angefügt (fließend, auf gleicher Seite), ggf mit Bedingung -> kontinuierlicher Text wie bei einem Conditional Include
-Listen mit leeren Elementen
-Listen mit nested Lists
+* Choices only usable once.
+* "Silent choices", content will be "included" seamlessly, possibly with a condition.
+* Lists with empty elements
+* Nested lists
