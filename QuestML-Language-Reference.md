@@ -120,7 +120,7 @@ The default styling includes some simple image style options, more can be added 
 * `center`: centered and scaled to full width.
 * `right`: right aligned image with text flowing around.
 
-## Examples
+### Examples
 
 `{image(left):someimage.jpg}`
 
@@ -180,16 +180,70 @@ Sets the flag `hasVisitedTemple` to true or "set". Note that flags can be used i
 
 ## Lists
 
+List are a flexible way of introducing dynamic into stories without cluttering the text. Lists can be used to insert a changing value into a paragraph. To create a list, the following statement is used:
+
+'{listType|element1|element2|element3|...|}'
+
+Any number of elements can be used and elements can span multiple lines. Elements can not contain the `|` or `{}` characters. At the position of the statement, exactly one element of the list is inserted when the station text is rendered. The `listType` determines the behaviour of the list and the element to be displayed:
+
+* None (just starting the list with the first `|`): sequence, starting with the first element, each element will be displayed once every time the player visits that station. When the last element is reached, it is always displayed in subsequent visits.
+* The exclamation mark (`!`): exclusive sequence, same as sequence, but when the final element is reached, nothing is displayed in subsequent visits.
+* Ampersand (`&`): cycle, when the final element is reached, the sequence starts again with the first element.
+* Tilde (`~`): random, a random element is chosen every time the player visits the station .
+
 ### Examples
+
+`The dwarf shows you a {|red|blue|green|} gem.`
+
+Renders `The dwarf shows you a red gem.` on the first visit, `The dwarf shows you a blue gem.` on the second, `The dwarf shows you a green gem.` on the third visit and all subsequent visits.
+
+`The dwarf shows you a {~|red|blue|green|} gem.`
+
+The dwarf will show a random colored gem on each visit.
 
 ## Conditions
 
+Conditions can be used to show a certain text if a flag or variable is set (or set to a specific value). To use a condition, add the following statement:
+
+`{when(flagOrExpression):text}`
+
+The `text` can span multiple lines. `flagOrExpression` can be a flag or an expression. When the flag or expression evaluates to `true` (in case of the expression: has a non zero, positive value or a non empty string of characters), the condition is met and the text is displayed. 
+
+For expressions, all JavaScript operators can be used, like `!` for negations or `==` for comparing values.
+
 ### Examples
 
-`{when(<"true" or flag>):someKey ist true}`
+`{when(hasVisitedTemple):You have already visited the temple and remember it's massive interior.}`
+
+When the flag `hasVisitedTemple` is true, the text is displayed.
+
+`{when(!hasVisitedTemple):You have already visited the temple and remember it's massive interior.}`
+
+When the flag `hasVisitedTemple` is false ("not `hasVisitedTemple`" by the `!`), the text is displayed.
+
+`{when(playerAge>70):"You are an old man, like me", says the elder dwarf.}`
+
+When a variable `playerAge` exists and it contains a number higher than 70, the text is displayed.
+
+## Scripts
+
+`script` blocks are a powerful method of introducing advanced scripting into books. Inside of `script` blocks, any JavaScript code can be used (but no code blocks enclosed in `{}`). Before you use `script` statements, consider adding complex code to the `onEnter` and `onExit` or the `globals` section of your station or book. Keep the code in `script` blocks simple and clean:
+
+`{script:JavaScript code}`
+
+Inserts the result of the code evaluation at the position of the statement.
+
+### Examples
+
+`"In ten years, you will be {script:playerAge+10} years old!", the dwarf elder states.`
+
+Displays the current age of the player (if stored in the variable `playerAge`) plus 10 inside the text.
 
 # Whishlist
+
+The wishlist describes topics that are not covered yet, but will be likely implemented in the future.
+
 * Choices only usable once.
 * "Silent choices", content will be "included" seamlessly, possibly with a condition.
-* Lists with empty elements
-* Nested lists
+* Lists with empty elements.
+* Nested lists.
