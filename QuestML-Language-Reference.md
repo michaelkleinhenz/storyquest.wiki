@@ -241,6 +241,22 @@ Inserts the result of the code evaluation at the position of the statement.
 
 Displays the current age of the player (if stored in the variable `playerAge`) plus 10 inside the text.
 
+## Dropins
+
+Dropins are complex components that can be added to a station. Examples include a dice rolling widget or a character data display widget with advanced styling and formatting that can not be achieved using QuestML or pure scripting inside script statements. At this time, dropins must be added to the core StoryQuest system to be usable, so no user-generated dropins are possible yet.
+
+To add a dropin to the station, use the following statement:
+
+`{dropin(dropinName, param1, param2, ...):dropInBody}`
+
+The `dropinName` must match a known dropin. The parameters can be any number of string or number parameters and `dropInBody` can span multiple lines.
+
+### Examples
+
+`{dropin(diceroller, 6):Please touch button to roll a dice for defending the princess...}`
+
+This example could add a dice roller rolling a 6-sided die and the message in body.
+
 # Whishlist
 
 The wishlist describes topics that are not covered yet, but will be likely implemented in the future.
