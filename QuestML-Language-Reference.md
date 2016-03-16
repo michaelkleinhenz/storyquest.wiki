@@ -139,12 +139,12 @@ Box contents can span multiple lines and can also contain Markdown markup. The d
 
 ### Examples
 
-`
+```
 {box(left):
 \### This is a headline
 This is an example text. It can span multiple lines.
 }
-`
+``
 
 ## Flags, Variables and Scripting
 
