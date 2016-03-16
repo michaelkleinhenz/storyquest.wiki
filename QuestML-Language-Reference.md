@@ -141,7 +141,7 @@ Box contents can span multiple lines and can also contain Markdown markup. The d
 
 `
 {box(left):
-### This is a headline
+\### This is a headline
 This is an example text. It can span multiple lines.
 }
 `
