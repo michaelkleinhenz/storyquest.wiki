@@ -58,14 +58,16 @@ Links provide a way to link from one station to another station. They represent 
 with the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
-* `flagName` (optional): if this is set, the model flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
+* `flagName` (optional): if this is set, the flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
 * `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown.
 * `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled.
 
 ### Examples
 
-`{link(002, someKey, <sichtbar>, <enabled>):Go to 002}`
+`{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):You have the chalice, you can enter the temple.}`
+
 `{link(003):Go to 003}`
+
 `{ilink(002, someKey, true, true):consectetuer}`
 
 ## Inline Links
