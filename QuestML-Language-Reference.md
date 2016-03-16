@@ -64,7 +64,8 @@ with the following parameters:
 
 ### Examples
 
-`{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):You have the chalice, you can enter the temple.}`
+`{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):
+                You have the chalice, you can enter the temple.}`
 
 `{link(003):Go to 003}`
 
