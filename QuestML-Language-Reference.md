@@ -126,13 +126,23 @@ Displays an image "someimage.jpg" (uploaded using the "Media" tab in the editor)
 
 ## Boxes
 
-Boxes are 
+Boxes contain small excerpts of texts that are detached from the main text. Examples are description of terms or "intermissions". Boxes have an attached styling parameter. This parameter will become the CSS class when the box is rendered inside the StoryQuest app:
+
+`{box(cssStylingClass):TextContent}
+`
+
+Box contents can span multiple lines and can also contain Markdown markup. The default styling includes some simple box style options, more can be added by editing the CSS document:
+
+* `left`: left aligned box with text flowing around.
+* `center`: centered and scaled to full width.
+* `right`: right aligned box with text flowing around.
 
 ### Examples
+
 `
 {box(left):
-### Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.
-In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi.
+### This is a headline
+This is an example text. It can span multiple lines.
 }
 `
 
