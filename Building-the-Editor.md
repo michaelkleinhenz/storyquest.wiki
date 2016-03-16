@@ -1,9 +1,7 @@
-# StoryQuest Haven
-
-This is the Haven editor for StoryQuest. It is a feature-rich web based development suite for
+StoryQuest Haven is a feature-rich web based development suite for
 mobile augmented books. With StoryQuest, you can create e-books that contain audio, images,
 illustrations, video, and interactive JavaScript-based content. StoryQuest delivers ready-to-deploy
-app archives for various platforms, including iOS, Android, FirefoxOS, Chrome, and can export
+app archives for various platforms, including iOS, Android, Chrome, and can export
 builds for e-readers like Kindle or Kobo.
 
 StoryQuest is currently in development and has reached beta stage. Feel free to comment or try.
