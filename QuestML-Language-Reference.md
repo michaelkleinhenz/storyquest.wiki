@@ -59,31 +59,74 @@ with the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
 * `flagName` (optional): if this is set, the flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
-* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown.
-* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled.
+* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
+* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
+* `choiceText`: the text displayed on the choice button.
 
 ### Examples
 
 `{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):
                 You have the chalice, you can enter the temple.}`
 
-`{link(003):Go to 003}`
+If the flag "hasTheChalice" is true, the choice is active and can be touched. It is visible, because the "isVisible" is set to "true". When a player chooses this link, the flag "hasVisitedTheTemple" will be set to "true" and the book jumps to the station "the_temple". The button text is "You have the chalice, you can enter the temple.".
 
-`{ilink(002, someKey, true, true):consectetuer}`
+`{link(deeper_into_the_woods):Continue your path}`
+
+This is a simple link with no additional parameters, it simply displays a link button "Continue your path" which jumps to station "deeper_into_the_woods".
 
 ## Inline Links
 
-### Examples
+Links are always displayed as blocks and are treated as a seperate paragraph. To create inline links that are embedded into flowing text, the "ilink" statement can be used:
+
+`{ilink(targetStationId, flagName, isVisible, isEnabled):choiceText}`
+
+The ilink has the same parameters as the link statement and the same functionality. The only difference is, that ilinks can be stated inside of paragraphs, like links on websites. The statement has the following parameters:
+
+* `targetStationId`: the id of the station node to be linked to.
+* `flagName` (optional): if this is set, the flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
+* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
+* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
+* `choiceText`: the text displayed as the choice text.
 
 ## Switch Buttons
 
+In some cases, authors might create a possible decision for the player that does not have a necessary direct response in form of text. For example, if a player has the option to pick up an item, it might not be needed to create a new station just for storing the fact that he chose to pick up the item. In this case, it might be enough to just set a flag "hasPickedUpItemX" and remain on that station. The "button" statement enables autors to create switch buttons like this:
+
+`{button(flagName, isVisible, isEnabled):buttonText}`
+
+with the following parameters:
+
+* `flagName`: the flag named "flagName" is set to true when the player touches the button. 
+* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is shown. Otherwise the button is not shown. If not given, the button is shown.
+* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is active. Otherwise the button is visible but disabled. If not given, the button is active.
+* `buttonText`: the text displayed on the button.
+
 ## Images
+
+Images can be added to the text with an attached styling parameter. This parameter will become the CSS class when the text is rendered inside the StoryQuest app:
+
+`{image(cssStylingClass):imageName}`
+
+with the following parameters:
+
+* `cssStylingClass`: the CSS class attached to the image for rendering the text display.
+* `imageName`: the filename of the image.
+
+The default styling includes some simple image style options, more can be added by editing the CSS document:
+
+* `left`: left aligned image with text flowing around.
+* `center`: centered and scaled to full width.
+* `right`: right aligned image with text flowing around.
 
 ## Examples
 
-`{image(center):image-square.jpg}`
+`{image(left):someimage.jpg}`
+
+Displays an image "someimage.jpg" (uploaded using the "Media" tab in the editor) left aligned, with text flowing around.
 
 ## Boxes
+
+Boxes are 
 
 ### Examples
 `
