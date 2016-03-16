@@ -186,12 +186,12 @@ List are a flexible way of introducing dynamic into stories without cluttering t
 
 Any number of elements can be used and elements can span multiple lines. Elements can not contain the `|` or `{}` characters. At the position of the statement, exactly one element of the list is inserted when the station text is rendered. The `listType` determines the behaviour of the list and the element to be displayed:
 
-*Note:* there is a limitation in tracking the current state of a list. If a list with equal entries is used multiple times, the current index is tracked for all incarnations of that list equally. So if a list is used more than one time in different stations, the counter of the list cycle will be the same for each of the equal valued lists. 
-
 * None (just starting the list with the first `|`): sequence, starting with the first element, each element will be displayed once every time the player visits that station. When the last element is reached, it is always displayed in subsequent visits.
 * The exclamation mark (`!`): exclusive sequence, same as sequence, but when the final element is reached, nothing is displayed in subsequent visits.
 * Ampersand (`&`): cycle, when the final element is reached, the sequence starts again with the first element.
 * Tilde (`~`): random, a random element is chosen every time the player visits the station .
+
+*Note:* there is a limitation in tracking the current state of a list. If a list with equal entries is used multiple times, the current index is tracked for all incarnations of that list equally. So if a list is used more than one time in different stations, the counter of the list cycle will be the same for each of the equal valued lists. 
 
 ### Examples
 
