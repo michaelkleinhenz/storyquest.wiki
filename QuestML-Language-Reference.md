@@ -253,7 +253,8 @@ The `dropinName` must match a known dropin. The parameters can be any number of 
 
 ### Examples
 
-`{dropin(diceroller, 6):Please touch button to roll a dice for defending the princess...}`
+```{dropin(diceroller, 6):Please touch button to 
+         roll a dice for defending the princess...}```
 
 This example could add a dice roller rolling a 6-sided die and the message in body.
 
