@@ -1,1 +1,1 @@
-Copyright &copy; 2016 Questor GmbH
+Copyright &copy; 2016 Questor GmbH. Licensed under the MIT License.
