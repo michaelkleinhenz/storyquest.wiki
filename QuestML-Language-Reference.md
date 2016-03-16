@@ -58,45 +58,47 @@ Links provide a way to link from one station to another station. They represent 
 with the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
-* `flagName` (optional): if this is set, the flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
+* `flagName` (optional): if this is set, the flag named `flagName` is set to true when the player touches the button (in addition to switching to the new station node). 
 * `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
 * `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
 * `choiceText`: the text displayed on the choice button.
 
 ### Examples
 
-`{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):
-                You have the chalice, you can enter the temple.}`
+```
+{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):
+                You have the chalice, you can enter the temple.}
+```
 
-If the flag "hasTheChalice" is true, the choice is active and can be touched. It is visible, because the "isVisible" is set to "true". When a player chooses this link, the flag "hasVisitedTheTemple" will be set to "true" and the book jumps to the station "the_temple". The button text is "You have the chalice, you can enter the temple.".
+If the flag `hasTheChalice` is true, the choice is active and can be touched. It is visible, because the `isVisible` is set to `true`. When a player chooses this link, the flag `hasVisitedTheTemple` will be set to `true` and the book jumps to the station `the_temple`. The button text is `You have the chalice, you can enter the temple.`.
 
 `{link(deeper_into_the_woods):Continue your path}`
 
-This is a simple link with no additional parameters, it simply displays a link button "Continue your path" which jumps to station "deeper_into_the_woods".
+This is a simple link with no additional parameters, it simply displays a link button `Continue your path` which jumps to station `deeper_into_the_woods`.
 
 ## Inline Links
 
-Links are always displayed as blocks and are treated as a seperate paragraph. To create inline links that are embedded into flowing text, the "ilink" statement can be used:
+Links are always displayed as blocks and are treated as a seperate paragraph. To create inline links that are embedded into flowing text, the `ilink` statement can be used:
 
 `{ilink(targetStationId, flagName, isVisible, isEnabled):choiceText}`
 
-The ilink has the same parameters as the link statement and the same functionality. The only difference is, that ilinks can be stated inside of paragraphs, like links on websites. The statement has the following parameters:
+The `ilink` has the same parameters as the `link` statement and the same functionality. The only difference is, that ilinks can be stated inside of paragraphs, like links on websites. The statement has the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
-* `flagName` (optional): if this is set, the flag named "flagName" is set to true when the player touches the button (in addition to switching to the new station node). 
+* `flagName` (optional): if this is set, the flag named `flagName` is set to true when the player touches the button (in addition to switching to the new station node). 
 * `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
 * `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
 * `choiceText`: the text displayed as the choice text.
 
 ## Switch Buttons
 
-In some cases, authors might create a possible decision for the player that does not have a necessary direct response in form of text. For example, if a player has the option to pick up an item, it might not be needed to create a new station just for storing the fact that he chose to pick up the item. In this case, it might be enough to just set a flag "hasPickedUpItemX" and remain on that station. The "button" statement enables autors to create switch buttons like this:
+In some cases, authors might create a possible decision for the player that does not have a necessary direct response in form of text. For example, if a player has the option to pick up an item, it might not be needed to create a new station just for storing the fact that he chose to pick up the item. In this case, it might be enough to just set a flag `hasPickedUpItemX` and remain on that station. The `button` statement enables autors to create switch buttons like this:
 
 `{button(flagName, isVisible, isEnabled):buttonText}`
 
 with the following parameters:
 
-* `flagName`: the flag named "flagName" is set to true when the player touches the button. 
+* `flagName`: the flag named `flagName` is set to true when the player touches the button. 
 * `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is shown. Otherwise the button is not shown. If not given, the button is shown.
 * `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is active. Otherwise the button is visible but disabled. If not given, the button is active.
 * `buttonText`: the text displayed on the button.
@@ -122,7 +124,7 @@ The default styling includes some simple image style options, more can be added 
 
 `{image(left):someimage.jpg}`
 
-Displays an image "someimage.jpg" (uploaded using the "Media" tab in the editor) left aligned, with text flowing around.
+Displays an image `someimage.jpg` (uploaded using the "Media" tab in the editor) left aligned, with text flowing around.
 
 ## Boxes
 
@@ -148,10 +150,33 @@ This is an example text. It can span multiple lines.
 
 ## Flags, Variables and Scripting
 
+As mentioned above, it is possible to set flags and values inside of QuestML statements. To set a flag, the following statement can be used:
+
+`{set:flagName}`
+
+This sets the flag named `flagName` to "set" or "true". Flag values can be used for the `isVisible` or `isEnabled` conditions on links or buttons or in scripting blocks (see below). To set a value for a variable, the following statement can be used:
+
+`{set(value):variableName}`
+
+This statement sets the value `value` for the variable `variableName`. To read the value, the following statement can be used:
+
+`{variableName}`
+
+The value of `variableName` will be directly inserted where the statement is located, even in headlines or flowing text paragraphs.  
+
 ### Examples
 
-`{set(42):someKey} {set:someOtherKey}`
-`{someKey}`
+`{set(Zaphod Beeblebrox):playerName} 
+
+This sets the variable `playerName` to the value `Zaphod Beeblebrox`.
+
+`{playerName}`
+
+Inserts the content of the variable `playerName` at the location of the statement.
+
+{set:hasVisitedTemple}`
+
+Sets the flag `hasVisitedTemple` to true or "set". Note that flags can be used in conditions like `isVisible` or `isEnabled`.
 
 ## Lists
 
