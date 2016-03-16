@@ -20,11 +20,31 @@ Flags are special variables, that can only hold a boolean value: "true" or "fals
 
 # Markup Reference
 
+QuestML contains some lightweight markup to enable light styling on the text. The used markup is based on [Markdown](https://en.wikipedia.org/wiki/Markdown) and most of the syntax can be used inside of a QuestML document. The following section only describes the most commonly markup used in StoryQuest books. Please refer to the [Markdown syntax guide](http://daringfireball.net/projects/markdown/syntax) for more details.
+
 ## Headlines
+
+Headlines can be created with lines starting with "#". The count of "#" at the beginning of the line determines the level of headline:
+
+`## This would be a second level headline`
+
+Headlines are converted into HTML while displaying the chapter in the StoryQuest app. Styling can be achieved by creating rules in the CSS styling document inside the StoryQuest project.
 
 ## Emphasis
 
+Emphasis highlights a phrase inside a paragraph. In the default styling, emphasised text would appear in italics. To emphasis a phrase, enclose it with "*":
+
+`In this sentence, *this part* would be in italics.`
+
+As ususal, the actual styling can be changed in the CSS document.
+
 ## Strong Text
+
+Strong text works the same as emphasised text, but with a different styling in the output. In the default styling, strong text would be displayed in bold font and must be enclosed with "**":
+
+`In this sentence, **this part** would be in bold.`
+
+As ususal, the actual styling can be changed in the CSS document.
 
 # Statement Reference
 
@@ -47,6 +67,12 @@ with the following parameters:
 `{link(002, someKey, <sichtbar>, <enabled>):Go to 002}`
 `{link(003):Go to 003}`
 `{ilink(002, someKey, true, true):consectetuer}`
+
+## Inline Links
+
+### Examples
+
+## Switch Buttons
 
 ## Images
 
