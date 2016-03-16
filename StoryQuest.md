@@ -1,5 +1,3 @@
-# StoryQuest
-
 With StoryQuest, you can create adventure e-books and interactive fiction that contain branching 
 storylines, audio, images, illustrations, video, and interactive JavaScript-based content. 
 StoryQuest delivers ready-to-deploy app archives in a platform-independend format. Clients 
