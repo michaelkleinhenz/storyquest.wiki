@@ -147,7 +147,6 @@ Box contents can span multiple lines and can also contain Markdown markup. The d
 This is an example text. It can span multiple lines.
 }
 ```
-
 ## Flags, Variables and Scripting
 
 As mentioned above, it is possible to set flags and values inside of QuestML statements. To set a flag, the following statement can be used:
@@ -177,6 +176,18 @@ Inserts the content of the variable `playerName` at the location of the statemen
 {set:hasVisitedTemple}`
 
 Sets the flag `hasVisitedTemple` to true or "set". Note that flags can be used in conditions like `isVisible` or `isEnabled`.
+
+## Increasing and Decreasing Values
+
+Besides setting variables to values, it is possible to increase or decrease a numeric value:
+
+`{increase(value):variableName}'
+
+for increasing, and for decreasing:
+
+`{decrease(value):variableName}'
+
+Make sure the variable exists and is initialized befor executing this statement.
 
 ## Lists
 
