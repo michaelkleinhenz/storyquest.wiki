@@ -181,11 +181,11 @@ Sets the flag `hasVisitedTemple` to true or "set". Note that flags can be used i
 
 Besides setting variables to values, it is possible to increase or decrease a numeric value:
 
-`{increase(value):variableName}'
+`{increase(value):variableName}`
 
 for increasing, and for decreasing:
 
-`{decrease(value):variableName}'
+`{decrease(value):variableName}`
 
 Make sure the variable exists and is initialized befor executing this statement.
 
