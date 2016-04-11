@@ -63,7 +63,7 @@ with the following parameters:
 * `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
 * `choiceText`: the text displayed on the choice button.
 
-NOTE: the link conditions `isEnabled` and `isVisible` are live checked and can be any javascript expression or a name of a variable. If the condition evaluation result or the contents of the model variable changes, the link state also changes (subject to a delay of the check loop of ~1 second).
+NOTE: the link conditions `isEnabled` is live checked and can be any javascript expression or a name of a variable. If the condition evaluation result or the contents of the model variable changes, the link state also changes (subject to a delay of the check loop of ~1 second).
 
 ### Examples
 
