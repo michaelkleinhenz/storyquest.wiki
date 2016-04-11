@@ -18,6 +18,7 @@ Caution: documentation is somewhat sparse at the moment, we're woking on this.
 * [[Building the Android Client]] describes the Android client, how to build it manually and how it integrated into the frontent building of the editor component.
 * [[Building the iOS Client]] describes the iOS client and how to build it manually.
 * [[QuestML Language Reference]] describes the QuestML markup language that drives StoryQuest books.
+* [[Dropins Reference]] describes the available dropins and how to create new, customized dropins.
 
 ## License
 
