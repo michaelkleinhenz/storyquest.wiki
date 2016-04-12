@@ -53,14 +53,13 @@ The following describes all currently available statement types. Some of the sta
 ## Links
 Links provide a way to link from one station to another station. They represent one of the basic building blocks for branching text. To add a link to the text, add the following statement:
 
-`{link(targetStationId, flagName, isVisible, isEnabled):choiceText}`
+`{link(targetStationId, flagName, isEnabled):choiceText}`
 
 with the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
 * `flagName` (optional): if this is set, the flag named `flagName` is set to true when the player touches the button (in addition to switching to the new station node). 
-* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
-* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
+* `isEnabled` (optional): this can be "true", "false", a flag name or an expression (see above). If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
 * `choiceText`: the text displayed on the choice button.
 
 NOTE: the link conditions `isEnabled` is live checked and can be any javascript expression or a name of a variable. If the condition evaluation result or the contents of the model variable changes, the link state also changes (subject to a delay of the check loop of ~1 second).
@@ -68,11 +67,11 @@ NOTE: the link conditions `isEnabled` is live checked and can be any javascript 
 ### Examples
 
 ```
-{link(the_temple, hasVisitedTheTemple, true, hasTheChalice):
+{link(the_temple, hasVisitedTheTemple, hasTheChalice):
                 You have the chalice, you can enter the temple.}
 ```
 
-If the flag `hasTheChalice` is true, the choice is active and can be touched. It is visible, because the `isVisible` is set to `true`. When a player chooses this link, the flag `hasVisitedTheTemple` will be set to `true` and the book jumps to the station `the_temple`. The button text is `You have the chalice, you can enter the temple.`.
+If the flag `hasTheChalice` is true, the choice is active and can be touched. When a player chooses this link, the flag `hasVisitedTheTemple` will be set to `true` and the book jumps to the station `the_temple`. The button text is `You have the chalice, you can enter the temple.`.
 
 `{link(deeper_into_the_woods):Continue your path}`
 
@@ -82,27 +81,25 @@ This is a simple link with no additional parameters, it simply displays a link b
 
 Links are always displayed as blocks and are treated as a seperate paragraph. To create inline links that are embedded into flowing text, the `ilink` statement can be used:
 
-`{ilink(targetStationId, flagName, isVisible, isEnabled):choiceText}`
+`{ilink(targetStationId, flagName, isEnabled):choiceText}`
 
 The `ilink` has the same parameters as the `link` statement and the same functionality. The only difference is, that ilinks can be stated inside of paragraphs, like links on websites. The statement has the following parameters:
 
 * `targetStationId`: the id of the station node to be linked to.
 * `flagName` (optional): if this is set, the flag named `flagName` is set to true when the player touches the button (in addition to switching to the new station node). 
-* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is shown. Otherwise the link is not shown. If not given, the link is shown.
-* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
+* `isEnabled` (optional): this can be "true", "false", a flag name or an expression (see above). If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the link is active. Otherwise the link is visible but disabled. If not given, the link is active.
 * `choiceText`: the text displayed as the choice text.
 
 ## Switch Buttons
 
 In some cases, authors might create a possible decision for the player that does not have a necessary direct response in form of text. For example, if a player has the option to pick up an item, it might not be needed to create a new station just for storing the fact that he chose to pick up the item. In this case, it might be enough to just set a flag `hasPickedUpItemX` and remain on that station. The `button` statement enables autors to create switch buttons like this:
 
-`{button(flagName, isVisible, isEnabled):buttonText}`
+`{button(flagName, isEnabled):buttonText}`
 
 with the following parameters:
 
 * `flagName`: the flag named `flagName` is set to true when the player touches the button. 
-* `isVisible` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is shown. Otherwise the button is not shown. If not given, the button is shown.
-* `isEnabled` (optional): this can be "true", "false" or a flag name. If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is active. Otherwise the button is visible but disabled. If not given, the button is active.
+* `isEnabled` (optional): this can be "true", "false", a flag name or an expression (see above). If the value is "true" or a given flag name is evaluated to "true" (either the flag being set or a value with the same name is set to something not empty), the button is active. Otherwise the button is visible but disabled. If not given, the button is active.
 * `buttonText`: the text displayed on the button.
 
 ## Images
