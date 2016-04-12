@@ -48,7 +48,7 @@ As ususal, the actual styling can be changed in the CSS document.
 
 # Statement Reference
 
-The following describes all currently available statement types.
+The following describes all currently available statement types. Some of the statements include expressions in parameters. **These expressions can be described in JavaScript syntax with one important difference: parameters are enclosed in `[` and `]` instead of `(` and `)`. This only applies to expressions in parameters. Expressions in body text (for example in the `script` statement) can utilize standard JavaScript.**
 
 ## Links
 Links provide a way to link from one station to another station. They represent one of the basic building blocks for branching text. To add a link to the text, add the following statement:
@@ -224,7 +224,7 @@ Conditions can be used to show a certain text if a flag or variable is set (or s
 
 The `text` can span multiple lines. `flagOrExpression` can be a flag or an expression. When the flag or expression evaluates to `true` (in case of the expression: has a non zero, positive value or a non empty string of characters), the condition is met and the text is displayed. 
 
-For expressions, all JavaScript operators can be used, like `!` for negations or `==` for comparing values.
+For expressions, all JavaScript operators can be used. CAUTION: the expression language differs from JavaScript: parameters are enclosed by `[` and `]` instead of `(` and `)`.
 
 ### Examples
 
@@ -232,11 +232,11 @@ For expressions, all JavaScript operators can be used, like `!` for negations or
 
 When the flag `hasVisitedTemple` is true, the text is displayed.
 
-`{when(!hasVisitedTemple):You have already visited the temple and remember it's massive interior.}`
+`{when(!model.getFlag["hasVisitedTemple"]):You have already visited the temple and remember it's massive interior.}`
 
-When the flag `hasVisitedTemple` is false ("not `hasVisitedTemple`" by the `!`), the text is displayed.
+When the flag `hasVisitedTemple` is false ("not `hasVisitedTemple`" by the `!`), the text is displayed. NOTE: as this is an expression rather than a simple variable name, the JavaScript syntax has to be used!
 
-`{when(playerAge>70):"You are an old man, like me", says the elder dwarf.}`
+`{when(model.getValue["playerAge"]>70):"You are an old man, like me", says the elder dwarf.}`
 
 When a variable `playerAge` exists and it contains a number higher than 70, the text is displayed.
 
