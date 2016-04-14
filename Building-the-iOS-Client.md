@@ -1,0 +1,1 @@
+The iOS client is currently in transition from the internal closed-source project to the OSS project. Details and build instructions are pending release.
