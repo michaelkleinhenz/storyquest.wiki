@@ -64,6 +64,45 @@ Displays a dice roller with a minimum pass roll of 10. The result will be stored
 
 Displays a dice roller with the minimum value to pass taken from the model variable `attackValue`. The description is also an expression stating the minimum pass value from the model. Note that on the body, a full JavaScript expression must be used, so getting values from the model has to done using `model.getVariable()`.
 
+## Audio 
+
+The audio dropin displays an audio player embedded in the text. The audio file is started when the audio player scrolls into view. A decription text can be given to be displayed in the audio player box.
+
+`{dropin(audio,soundFilePath):descriptionText}`
+
+with the following parameters:
+
+* `soundFilePath`: the sound file used.
+* `descriptionText`: description text displayed in the player box.
+
+### Examples:
+
+```
+{dropin(audio,audiomessage1.mp3):You find a nearly destroyed audio playback device. As you press the big red button on it, static noise is hissing and the device comes to life.}
+```
+Displays a player with the given text.
+
+## Video 
+
+The video dropin displays a video player embedded in the text. The video file is started when the video player scrolls into view.
+
+`{dropin(video,pixelWidth,pixelHeight):videoFilePath}`
+
+with the following parameters:
+
+* `videoFilePath`: the video file used.
+* `pixelWidth`: width of the video in pixels.
+* `pixelHeight`: height of the video in pixels.
+
+Note that the width and height are just to calculate the correct aspect ratio. The video will always span the entire width of the display and the height according to the aspect given through width and height.
+
+### Examples:
+
+```
+{dropin(video,1280,720):message1.mp4}
+```
+Displays a player with the given text and the option to play the video in fullscreen.
+
 # Creating Dropins
 
 Dropins can be created from within the web editor in the layout tab. Dropins are HTML fragments that can contain any CSS or JavaScript. Note that a dropin can only contain **one** `<script>` element. If the dropin needs libraries, add the needed script includes to `content.html`, also editable in the layout tab of the editor.
