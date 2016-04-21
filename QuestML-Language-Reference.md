@@ -223,6 +223,8 @@ The `text` can span multiple lines. `flagOrExpression` can be a flag or an expre
 
 For expressions, all JavaScript operators can be used. CAUTION: the expression language differs from JavaScript: parameters are enclosed by `[` and `]` instead of `(` and `)`.
 
+*Note:* the expression of a when condition can be used to distinguish between platforms, especially the app and e-book platform. As the e-book platform does not support scripting features and variables, it is usually needed to create seperate content for these platforms. To enable authors to create both apps (with scripting) and e-books (without scripting) from one single project, the `when` statement can be used. The expression can take the keywords `isApp` or `isEbook` that are evaluated at build time. Thus, an author can create two seperate content blocks, one for each target platform.
+
 ### Examples
 
 `{when(hasVisitedTemple):You have already visited the temple and remember it's massive interior.}`
