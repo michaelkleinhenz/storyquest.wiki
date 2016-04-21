@@ -25,3 +25,13 @@ The eternal voice rumbles „Come here, stranger, it is safe here...“.
 ```
 
 This displays the text with the embedded variable value `heroname` on platforms that support scripting and the alternative text for platforms that does not offer scripting support.
+
+# Creating Books for Amazon's KDP
+
+Whan you are creating books for Amazon KDP program, you can upload the created epub files directly to the KDP system. **Caution:** make sure you only include image and other resources uploaded in the `Media` tab that are actually used in the book. Any resources that are packaged along with the epub (basically anything that is uploaded on the `Media` tab) that are *not* used will **result in a KDP rejection**.
+
+Therefore, the epub building will not add any images or media resources from the system (the app build will add some resources for backgrounds, fonts etc.).
+
+Also, e-readers do not support various CSS styles. Make sure you check the visual appearance on an actual reader device prior to publishing. 
+
+For professional publishing, it might be feasible to flight check the created epubs in tools like Sigil. The Amazon provided tools can also be used to properly convert from epub to KDP format (or mobi) before uploading to KDP.
