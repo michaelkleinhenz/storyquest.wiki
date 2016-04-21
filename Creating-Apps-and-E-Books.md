@@ -35,3 +35,5 @@ Therefore, the epub building will not add any images or media resources from the
 Also, e-readers do not support various CSS styles. Make sure you check the visual appearance on an actual reader device prior to publishing. 
 
 For professional publishing, it might be feasible to flight check the created epubs in tools like Sigil. The Amazon provided tools can also be used to properly convert from epub to KDP format (or mobi) before uploading to KDP.
+
+Some boilerplate CSS styles for e-readers can be found [here](http://bbebooksthailand.com/bb-CSS-boilerplate.html).
