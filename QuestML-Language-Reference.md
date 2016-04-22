@@ -142,7 +142,7 @@ Box contents can span multiple lines and can also contain Markdown markup. The d
 
 ```
 {box(left):
-\### This is a headline
+### This is a headline
 This is an example text. It can span multiple lines.
 }
 ```
@@ -164,7 +164,7 @@ The value of `variableName` will be directly inserted where the statement is loc
 
 ### Examples
 
-`{set(Zaphod Beeblebrox):playerName} 
+`{set(Zaphod Beeblebrox):playerName}`
 
 This sets the variable `playerName` to the value `Zaphod Beeblebrox`.
 
@@ -172,7 +172,7 @@ This sets the variable `playerName` to the value `Zaphod Beeblebrox`.
 
 Inserts the content of the variable `playerName` at the location of the statement.
 
-{set:hasVisitedTemple}`
+`{set:hasVisitedTemple}`
 
 Sets the flag `hasVisitedTemple` to true or "set". Note that flags can be used in conditions like `isVisible` or `isEnabled`.
 
@@ -192,7 +192,7 @@ Make sure the variable exists and is initialized befor executing this statement.
 
 List are a flexible way of introducing dynamic into stories without cluttering the text. Lists can be used to insert a changing value into a paragraph. To create a list, the following statement is used:
 
-'{listType|element1|element2|element3|...|}'
+`{listType|element1|element2|element3|...|}`
 
 Any number of elements can be used and elements can span multiple lines. Elements can not contain the `|` or `{}` characters. At the position of the statement, exactly one element of the list is inserted when the station text is rendered. The `listType` determines the behaviour of the list and the element to be displayed:
 
@@ -262,6 +262,8 @@ To add a dropin to the station, use the following statement:
 `{dropin(dropinName, param1, param2, ...):dropInBody}`
 
 The `dropinName` must match a known dropin. The parameters can be any number of string or number parameters and `dropInBody` can span multiple lines.
+
+A list of available predefined dropins and a developer guide for dropins is available [here](Dropins-Reference).
 
 ### Examples
 
