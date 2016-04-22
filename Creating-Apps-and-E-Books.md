@@ -37,3 +37,9 @@ Also, e-readers do not support various CSS styles. Make sure you check the visua
 For professional publishing, it might be feasible to flight check the created epubs in tools like Sigil. The Amazon provided tools can also be used to properly convert from epub to KDP format (or mobi) before uploading to KDP.
 
 Some boilerplate CSS styles for e-readers can be found [here](http://bbebooksthailand.com/bb-CSS-boilerplate.html). Some hints for creating CSS for Kindle devices can be found [here](http://help.atavist.com/ebook:css) and [here](http://www.perun.net/2012/12/28/amazon-kindle-die-css-faehigkeiten-des-neuen-dateiformats/).
+
+# Creating for other ePub Platforms
+
+It is rather difficult to create ePubs that are "suitable" for all known e-book shops. The current implementation generates ePubs that are suitable and well styled for Amazon's KDP platform. The same ePubs may have problem getting accepted at stores like Kobo, Tolino or others.
+
+To get the ePubs accepted, you *may* have to slightly postprocess them using a tool like Sigil. For Kobo and Tolino, it is (currently) enough to open the ePub and save it, as Sigil adds some corrections automatically on saving a file.
