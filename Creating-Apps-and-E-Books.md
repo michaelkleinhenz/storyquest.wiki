@@ -43,3 +43,7 @@ Some boilerplate CSS styles for e-readers can be found [here](http://bbebookstha
 It is rather difficult to create ePubs that are "suitable" for all known e-book shops. The current implementation generates ePubs that are suitable and well styled for Amazon's KDP platform. The same ePubs may have problem getting accepted at stores like Kobo, Tolino or others.
 
 To get the ePubs accepted, you *may* have to slightly postprocess them using a tool like Sigil. For Kobo and Tolino, it is (currently) enough to open the ePub and save it, as Sigil adds some corrections automatically on saving a file.
+
+# Creating "traditional" e-Books
+
+StoryQuest can also be used to create "traditional", linear e-books. The process is equal to creating nonlinear books, but don't involve link buttons. In the list editor frontend, the order of chapters can be changed by using drag-and-drop on the chapter entries. When generating an e-book, the sequence of chapters will be reflected in the book. When a reader proceeds beyond the end of a chapter, the next chapter in sequence will be displayed. This makes the StoryQuest system a powerful platform to create standard e-books. 
