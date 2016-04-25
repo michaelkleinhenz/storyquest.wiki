@@ -77,6 +77,13 @@ If the flag `hasTheChalice` is true, the choice is active and can be touched. Wh
 
 This is a simple link with no additional parameters, it simply displays a link button `Continue your path` which jumps to station `deeper_into_the_woods`.
 
+**Links and Dice Dropins**: sometimes, it is required that a dice is rolled before a choice can be made. StoryQuest includes a service method `localDiceRolled` to determine whether a dice on the same page has rolled. The function returns true if one or more dice on the same page has been rolled. This can be used to activate a link when a dice has been rolled:
+
+```
+{link(the_temple, hasVisitedTheTemple, hasTheChalice&&localDiceRolled[]):
+                You have the chalice, you can enter the temple.}
+```
+
 ## Inline Links
 
 Links are always displayed as blocks and are treated as a seperate paragraph. To create inline links that are embedded into flowing text, the `ilink` statement can be used:
