@@ -49,6 +49,13 @@ with the following parameters:
 * `textFail`: the text that is displayed when the roll fails.
 * `textLabel`: the label describing the task, can be an expression or a text.
 
+**Links and Dice Dropins**: sometimes, it is required that a dice is rolled before a choice can be made. StoryQuest includes a service method `localDiceRolled` to determine whether a dice on the same page has rolled. The function returns true if one or more dice on the same page has been rolled. This can be used to activate a link when a dice has been rolled:
+
+```
+{link(the_temple, hasVisitedTheTemple, hasTheChalice&&localDiceRolled[]):
+                You have the chalice, you can enter the temple.}
+```
+
 ### Examples:
 
 ```
@@ -63,6 +70,41 @@ Displays a dice roller with a minimum pass roll of 10. The result will be stored
 ```
 
 Displays a dice roller with the minimum value to pass taken from the model variable `attackValue`. The description is also an expression stating the minimum pass value from the model. Note that on the body, a full JavaScript expression must be used, so getting values from the model has to done using `model.getVariable()`.
+
+## Dice Challenge
+
+This dropin displays one single dice roller and calls a function with the result. The called function must be defined (for example using the `globals.js`) and returns a text that is displayed on the dropin after rolling the dice:
+
+`{dropin(dicechallenge,functionName):textLabel}`
+
+with the following parameters:
+
+* `functionName`: the function that is called with the random result value.
+* `textLabel`: the label describing the task, can be an expression or a text.
+
+**Links and Dice Dropins**: sometimes, it is required that a dice is rolled before a choice can be made. StoryQuest includes a service method `localDiceRolled` to determine whether a dice on the same page has rolled. The function returns true if one or more dice on the same page has been rolled. This can be used to activate a link when a dice has been rolled:
+
+```
+{link(the_temple, hasVisitedTheTemple, hasTheChalice&&localDiceRolled[]):
+                You have the chalice, you can enter the temple.}
+```
+
+### Examples:
+
+```
+{dropin(dicechallenge,decreaseLifeForFall):How much damage you take from the fall?}
+```
+
+With the function `decreaseLifeForFall` defined as follows:
+
+```
+function decreaseLifeForFall(howMuch) {
+    model.setValue("life", model.getValue("life") - howMuch);
+    return "You loose " + howMuch + " life points!";
+}
+```
+
+Displays a dice roller which reduces life by the rolled value and returns a custom message.
 
 ## Audio 
 
