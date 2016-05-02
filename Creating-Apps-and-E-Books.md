@@ -10,7 +10,7 @@ In general, all features that require reading and/or writing of variables or fla
 
 When creating an e-book, a title page is added to the book. The layout and content of the title can be also changed in the `Layout` tab. The default displays the static splash image uploadable in the `Projects Dashboard`.
 
-# How tio distinguish targets?
+# How to distinguish targets?
 
 The key mechanism for creating seamless content is the `when` command. It can take special expressions `isApp` or `isEbook` that are true on the respective platforms. For example, to create alternative text for the platforms, add the following text:
 
